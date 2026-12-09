@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Command, CommandInput, CommandList, CommandItem, CommandEmpty } from "@/components/ui/command";
 
-const destinations = [
+const destinations: [string, string][] = [
   ["Home", "/"], ["My bots", "/app"], ["AI bot builder", "/app/new"],
   ["Telegram templates", "/app/templates"], ["AI coding assistant", "/app/assistant"],
   ["How it works", "/#how"], ["Features", "/#features"], ["Pricing", "/#pricing"],
@@ -20,7 +20,7 @@ export function SiteTools() {
     try {
       const theme = localStorage.getItem("botforge:theme") === "light";
       setLight(theme);
-      document.documentElement.dataset.theme = theme ? "light" : "dark";
+      document.documentElement.dataset["theme"] = theme ? "light" : "dark";
       setNotice(!localStorage.getItem("botforge:cookie-notice"));
       const params = new URLSearchParams(location.search);
       const utm = Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]
@@ -48,7 +48,7 @@ export function SiteTools() {
   }, []);
   function toggleTheme() {
     const next = !light;
-    setLight(next); document.documentElement.dataset.theme = next ? "light" : "dark";
+    setLight(next); document.documentElement.dataset["theme"] = next ? "light" : "dark";
     try { localStorage.setItem("botforge:theme", next ? "light" : "dark"); } catch { /* Optional persistence. */ }
   }
   return <>

@@ -38,3 +38,5 @@
 ## Audience growth
 
 - [ ] Review audience, competitors, discovery channels, and visitor journey; recommend the first growth action
+
+- [ ] General website improvements (latest request) — paused, credits ran out
